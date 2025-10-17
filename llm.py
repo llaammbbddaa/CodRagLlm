@@ -1,12 +1,15 @@
+# llm.py
+# resource -> https://huggingface.co/blog/ngxson/make-your-own-rag
+
 dataset = []
-with open('pdfs/pdftotxt.txt', 'r') as file:
+with open('/home/arshilegorky/Documents/programming/codragllm/scraping/text_output/courses_25_FAImproved.txt', 'r') as file:
   dataset = file.readlines()
   print(f'Loaded {len(dataset)} entries')
 
 import ollama
 
 EMBEDDING_MODEL = 'hf.co/CompendiumLabs/bge-base-en-v1.5-gguf'
-LANGUAGE_MODEL = 'hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF'
+LANGUAGE_MODEL = 'llama3:8b'
 
 # Each element in the VECTOR_DB will be a tuple (chunk, embedding)
 # The embedding is a list of floats, for example: [0.1, 0.04, -0.34, 0.21, ...]
